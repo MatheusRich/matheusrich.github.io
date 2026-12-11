@@ -11,6 +11,7 @@ gem "support-for"
 gem "jekyll-redirect-from"
 gem "jekyll-toc", "~> 0.18.0"
 gem "jekyll-seo-tag"
+gem "logger"
 gem "webrick"
 
 group :development do
