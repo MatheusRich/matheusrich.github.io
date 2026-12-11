@@ -59,6 +59,7 @@ talks:
       test. In this presentation we're gonna learn a refactoring technique to
       start taming those little monsters.
     date: 2021-01-27 -0300
+    event: "ada.rb Meetup #3"
     video_url: https://www.youtube.com/embed/fNZviKKU_lI?start=521
     slides_url: https://speakerdeck.com/matheusrich/taming-god-objects-easy-incremental-and-secure
   - title: 3 Steps Every Test Should Take — lightning talk (🇧🇷)
@@ -66,6 +67,7 @@ talks:
       Good tests tell a story, and this story is made of 4 acts. In this talk I present a
       technique to make tests easy to read, write, and understand.
     date: 2021-07-28 -0300
+    event: "ada.rb Meetup #5"
     video_url: https://www.youtube.com/embed/c6PY_t17iPk?start=517
     slides_url: https://speakerdeck.com/matheusrich/3-steps-every-test-should-take
   - title: Start TDDing in 5 minutes — lightning talk (🇧🇷)
@@ -73,6 +75,7 @@ talks:
       TDD is awesome, but can be scary. Learn how to start practicing it in 5 minutes by fixing bugs, so
       we can kill two birds with one stone!
     date: 2021-07-28 -0300
+    event: "ada.rb Meetup #5"
     slides_url: https://speakerdeck.com/matheusrich/start-tdding-in-5-minutes
     video_url: https://www.youtube.com/embed/c6PY_t17iPk?start=1695
   - title: Comments are the devil - Ruby Rogues Podcast
@@ -105,6 +108,7 @@ talks:
     description: >
       Ever wondered how Ruby takes your code and runs it? It’s time to go on a journey into Ruby internals designed especially for Rails developers! We’ll learn about all the parts of an interpreter, and how their inner-workings affect our Rails apps! No experience with C is required!
     date: 2025-07-08 -0300
+    topic: languages
     event_url: https://railsconf.org/speakers/#matheus-richard
     slides_url: https://docs.google.com/presentation/d/1NZKbXAkYu_ynXfJ_u7avd-Viz9COX4a9yT9pQv1f4iw/view
     video_url: https://www.youtube.com/embed/ozayFBNKO2M
@@ -114,5 +118,31 @@ talks:
       lost in tooling or big ideas they cannot finish. But there is a way out! In this
       talk, we will build a complete game using the tool we already have: Ruby.
     date: 2025-12-13 -0300
+    topic: games
+    event: "Ruby DF Meetup #10"
     event_url: https://rubydf.com/events/decima-edicao/
     video_url: https://www.youtube.com/embed/rFahd2DzXxI?si=Wr4Cv7Xl9CmtYzka
+  - title: "Production Data Doesn't Have to Be Scary - Tropical on Rails 2026"
+    description: >
+      Every developer eventually has to deal with production data, and that's where things get scary.
+      Production data is messy, large, and risky. This talk explores why traditional migrations are a
+      poor fit for large data changes, how privacy rules like LGPD and GDPR affect day-to-day decisions,
+      and how Rails' strengths can help you evolve data safely, confidently, and compliantly.
+    date: 2026-04-10 -0300
+    event_url: https://www.tropicalonrails.com/en
+    video_url: https://www.youtube.com/embed/c6l6Anm_Ijo
+  - title: "Meet the Rails Teams — lightning talk - Tropical on Rails 2026"
+    description: >
+      A lightning talk about the teams that keep Rails going, and how you can help them.
+    date: 2026-04-10 -0300
+    event_url: https://www.tropicalonrails.com/en
+    video_url: https://www.youtube.com/embed/dYL62WaZxbk?start=2622
+  - title: "Rubyists can make games too! - Blastoff Rails 2026"
+    description: >
+      Every developer dreams of making a game but eventually gets swallowed by the corporate job world.
+      Dream no more. You don't need engines or new languages. You already have everything you need: Ruby.
+      Let's build a real game together and scratch that gamedev itch you never outgrew.
+    date: 2026-06-11 -0300
+    topic: games
+    event_url: https://www.rubyevents.org/events/blastoffrails-2026
+    video_url: https://www.youtube.com/embed/lJD-0s7dQQc
