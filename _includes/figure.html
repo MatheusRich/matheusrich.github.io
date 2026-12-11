@@ -1,10 +1,14 @@
+{%- assign size = include.src | image_size -%}
+{%- assign width = include.width | default: '100%' -%}
+{%- assign as_number = width | plus: 0 | append: "" -%}
+{%- if as_number == width %}{% assign width = width | append: "px" %}{% endif -%}
 <figure>
   <img
     class="block mx-auto rounded h-auto {{ include.class }}"
     loading="lazy"
     src="/assets/img/{{ include.src }}"
-    width="{{ include.width | default: '100%' }}"
-    height="{{ include.height | default: 'auto' }}"
+    {%- if size %} width="{{ size[0] }}" height="{{ size[1] }}"{% endif %}
+    style="width: {{ width }};{% if include.height %} height: {{ include.height }};{% endif %}"
   >
 
   {% if include.caption %}
