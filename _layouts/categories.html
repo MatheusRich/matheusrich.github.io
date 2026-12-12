@@ -13,7 +13,7 @@ layout: default
   {% assign sorted_categories = site.categories | sort %}
   {% for category in sorted_categories %}
     {% capture category_name %}{{ category | first }}{% endcapture %}
-    {% assign sorted_posts = site.categories[category_name] | sort: 'title' %}
+    {% assign sorted_posts = site.categories[category_name] | sort: 'date' | reverse %}
 
     {% include post_category.html name=category_name posts=sorted_posts%}
   {% endfor %}
