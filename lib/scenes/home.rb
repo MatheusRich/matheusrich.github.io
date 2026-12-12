@@ -87,10 +87,14 @@ module Scenes
     lamp = '<path fill="#4a4a5a" d="M78 39h1v35h-1zM76 73h5v1h-5z"/><path fill="#3a3a4a" d="M75 36h7v1h1v2h-9v-2h1z"/>' \
       '<path class="lamp-lens" fill="#ffd86a" d="M76 39h5v1h-5z"/>'
 
+    bubble = '<path fill="#1e2022" d="M67 20h25v9h-25zM68 29h4v1h-4zM68 30h3v1h-3zM68 31h2v1h-2z"/>' \
+      '<path fill="#fff4e0" d="M68 21h23v7h-23zM69 28h3v1h-3zM69 29h2v1h-2zM69 30h1v1h-1z"/>' \
+      '<text x="79.5" y="26.3" text-anchor="middle" fill="#1e2022" font-family="VT323, monospace" font-size="6.25">E aí!</text>'
+
     {
-      label: "Pixel art of Matheus waving hello in front of the Congresso Nacional in Brasília at night, under the title Rich Codes",
+      label: "Pixel art of Matheus waving hello and saying E aí! in front of the Congresso Nacional in Brasília at night, under the title Rich Codes",
       under: bg + sun + sky + glow,
-      over: title,
+      over: title + bubble,
       hot: hot(action: "flipLights()", label: "Lights", x: 74, y: 35, w: 10, h: 40, body: lamp, hint: [83, 36]),
       x: 42, y: 28
     }
