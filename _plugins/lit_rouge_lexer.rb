@@ -16,7 +16,7 @@ class LitLexer < Rouge::RegexLexer
   end
 
   state :root do
-    decimal = %r{[\d]+(?:_\d+)*}
+    decimal = %r{\d+(?:_\d+)*}
     exp = %r{e[+-]?\d+}i
     rule %r{#{decimal}(?:\.#{decimal}#{exp}?|#{exp})}, Num::Float
     rule decimal, Num::Integer
@@ -41,7 +41,7 @@ class LitLexer < Rouge::RegexLexer
     rule %r{\b(print|println|open|typeof|readln|error|self|it|its)\b}, Name::Builtin
 
     rule %r{\+|-|\*|/|%|=|==|!=|<|>|<=|>=|\|>}, Operator
-    rule %r/[\(\)\{\}\[\],;]/, Punctuation
+    rule %r/[(){}\[\],;]/, Punctuation
 
     rule %r{\bfn\b}, Keyword::Declaration, :function_def
     rule %r{\w+\s*(?=\()} do |m|

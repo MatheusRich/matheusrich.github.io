@@ -17,7 +17,7 @@ def lint
     "bundle exec standardrb"
   ]
 
-  exit 1 unless checks.all? { system(_1) }
+  exit 1 unless checks.all? { system(it) }
 end
 
 # Creates a new post
@@ -87,7 +87,7 @@ def sync_external_posts(author: "matheus-richard")
     end
   end
 
-  created.each { puts "Created #{_1}" }
+  created.each { puts "Created #{it}" }
   puts "#{created.size} post(s) created, #{synced} already synced."
 
   if conflicting.any?
@@ -146,10 +146,10 @@ def unused_pictures
   puts "Checking for unused pictures..."
   system "jekyll build --quiet --drafts"
 
-  built_files = Dir["_site/**/*.{html,css}"].map { File.read _1 }
+  built_files = Dir["_site/**/*.{html,css}"].map { File.read it }
   unused = Dir["assets/img/**/*"].filter_map do |picture_path|
     next if File.directory?(picture_path)
-    next if built_files.any? { _1.include?(picture_path) }
+    next if built_files.any? { it.include?(picture_path) }
 
     picture_path
   end
@@ -253,8 +253,8 @@ def each_external_post(author)
     MESSAGE
 
     posts = elements
-      .map { parse_external_post(_1, url) }
-      .reject { seen.include?(_1[:slug]) }
+      .map { parse_external_post(it, url) }
+      .reject { seen.include?(it[:slug]) }
 
     break if posts.empty?
 
@@ -316,7 +316,7 @@ def parse_external_post(element, page_url)
     url: "#{EXTERNAL_SITE_URL}#{href}",
     description: description.strip,
     date: Date.parse(published_at),
-    categories: element.css("ul.meta-tag-list a").map { slugify(_1.text) }
+    categories: element.css("ul.meta-tag-list a").map { slugify(it.text) }
   }
 end
 

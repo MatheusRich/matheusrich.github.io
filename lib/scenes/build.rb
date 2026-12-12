@@ -93,7 +93,7 @@ module Scenes
       end
     end
     width = colors.map(&:size).max
-    colors.each { _1.fill(nil, _1.size, width - _1.size) }
+    colors.each { it.fill(nil, it.size, width - it.size) }
   end
 
   def bust(sprite, view_box)
