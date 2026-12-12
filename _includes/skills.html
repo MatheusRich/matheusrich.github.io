@@ -1,0 +1,25 @@
+<nav class="skills{% if include.bar %} skills--bar{% endif %}" aria-label="Skills of Matheus">
+  {%- unless include.bar %}
+  <h2 class="skills__title">{{ include.title }}</h2>
+  {%- endunless %}
+  <ul class="skills__list noList">
+    {%- if include.bar %}
+    <li>
+      <a class="skills__item" href="{{ '/' | relative_url }}">
+        <span class="skills__card"><svg class="skills__home" viewBox="-3 -3 17 17" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v1h1v1h1v1h1v1h1v1h1v1h-1v5H7V8H4v3H1V6H0V5h1V4h1V3h1V2h1V1h1z"/><path fill="var(--card, var(--deck-panel))" d="M5 3h1v2H5z"/></svg></span>
+        <span class="skills__name">Home</span>
+      </a>
+    </li>
+    {%- endif %}
+    {%- for skill in site.data.skills %}
+    <li>
+      <a class="skills__item skills__item--{{ skill.id }}" href="{{ skill.url | relative_url }}"{% if skill.id == include.current %} aria-current="page"{% endif %}>
+        <span class="skills__card">
+          {%- bust {{ skill.id }} -%}
+        </span>
+        <span class="skills__name">{{ skill.name }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</nav>

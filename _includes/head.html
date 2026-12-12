@@ -2,7 +2,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ page.title }}</title>
+    <title>{% if page.title and page.title != site.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
 
     <!-- Open Graph Meta -->
     <meta content="{{ site.title }}" property="og:site_name">
@@ -26,7 +26,7 @@
     {% endif %}
     {% if page.date %}
       <meta content="{{ page.date | date_to_xmlschema }}" property="article:published_time">
-      <meta content="{{ site.url }}/about/" property="article:author">
+      <meta content="{{ site.url }}/" property="article:author">
     {% endif %}
     {% if page.image %}
       <meta content="{{ site.url }}/assets/img/{{ page.image }}" property="og:image">
@@ -92,13 +92,37 @@
 
         root.setAttribute('data-theme', resolved);
         root.setAttribute('data-theme-preference', preference);
+        pressLights();
+      }
+
+      // The scene switches are "Lights" buttons: pressed while the lights are on
+      function pressLights() {
+        const on = document.documentElement.dataset.theme === 'light';
+
+        document.querySelectorAll('.lights').forEach((lights) => lights.setAttribute('aria-pressed', on));
+      }
+
+      document.addEventListener('DOMContentLoaded', pressLights);
+
+      // A link that acts as a button also answers to Space, like a button
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== ' ' || !event.target.matches('a[role="button"]')) return;
+
+        event.preventDefault();
+        event.target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+      });
+
+      function setTheme(preference) {
+        localStorage.setItem('theme', preference);
+        applyPreference(preference);
       }
 
       function cycleTheme() {
-        const next = THEME_CYCLE[currentPreference()];
+        setTheme(THEME_CYCLE[currentPreference()]);
+      }
 
-        localStorage.setItem('theme', next);
-        applyPreference(next);
+      function flipLights() {
+        setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
       }
 
       applyPreference(currentPreference());
@@ -110,10 +134,10 @@
     </script>
 
     <noscript>
-      <!-- The toggle above can't work, so don't offer it. The whole list item
-           goes, because the li carries its own padding on desktop. -->
+      <!-- The theme controls above can't work, so don't offer them. -->
       <style>
-        .element:has(.theme-toggle) {
+        .theme-toggle,
+        .lights {
           display: none;
         }
       </style>

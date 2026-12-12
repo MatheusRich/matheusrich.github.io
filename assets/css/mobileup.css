@@ -4,7 +4,14 @@ GLOBAL STYLES
 
 html {
   box-sizing: border-box;
-  scroll-behavior: smooth;
+}
+
+/* Smooth only for in-page links. A page that opens on a #heading jumps there at
+   once, because a smooth scroll stops short when fonts reflow the page. */
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within {
+    scroll-behavior: smooth;
+  }
 }
 *,
 *:before,
@@ -20,10 +27,6 @@ body {
   background-color: var(--page-bg-color);
   overflow-x: hidden;
   margin: 0;
-
-  &:has(.nav-collapse:popover-open) {
-    overflow: hidden;
-  }
 
   p,
   aside,
@@ -70,82 +73,8 @@ a {
   }
 }
 
-/***************
-MENU STYLING
-***************/
-
-.nav-collapse:popover-open {
-  position: fixed;
-  inset: 3em 0 0 0;
-  width: 100%;
-  height: calc(100dvh - 3em);
-  max-width: 100%;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: none;
-  background: var(--nav-background-color);
-  backdrop-filter: blur(0.5rem);
-}
-
-.nav-collapse {
-  ul {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    display: block;
-    list-style: none;
-    height: 100%;
-
-    @media only screen and (min-width: 800px) {
-      height: unset;
-    }
-
-    li {
-      width: 100%;
-      display: block;
-
-      button.theme-toggle {
-        width: 100%;
-        text-align: inherit;
-        background: none;
-        border: none;
-        cursor: pointer;
-      }
-
-      a,
-      button {
-        color: var(--primary-text-color);
-        font-size: 1.5rem;
-        font-weight: 100;
-        @media only screen and (min-width: 800px) {
-          font-weight: normal;
-        }
-        text-decoration: none;
-        display: block;
-        padding: 1rem 2rem;
-
-        &:hover {
-          color: var(--highlight-color);
-        }
-
-        .icon {
-          display: inline-block;
-          width: 1em;
-          height: 1em;
-          margin-right: 0.5em;
-          vertical-align: -0.125em;
-        }
-      }
-    }
-  }
-}
-
-/*
-  The theme button carries a label for each preference and shows the one in
-  effect. Kept at the top level, and out of the .nav-collapse nesting, so the
-  reveal below outweighs the rule that hides the rest.
-*/
+/* The theme button carries a label for each preference and shows the one in
+   effect. */
 .theme-option {
   display: none;
 }
@@ -163,50 +92,6 @@ html[data-theme-preference="dark"] .theme-option[data-theme-option="dark"] {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-.nav-toggle {
-  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-  user-select: none;
-  float: right;
-  border: none;
-  background: none;
-  border-radius: 4px;
-  color: white;
-  cursor: pointer;
-  position: relative;
-  transition: all 0.2s ease-in-out;
-  margin-top: 0.5rem;
-  right: 0.5rem;
-  width: 2.75rem;
-  height: 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  &:hover {
-    color: white;
-    background-color: var(--background-color-dk);
-  }
-
-  .icon {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-
-  .icon-x-lg {
-    display: none;
-  }
-
-  &:has(+ :popover-open) {
-    .icon-list {
-      display: none;
-    }
-
-    .icon-x-lg {
-      display: block;
-    }
-  }
 }
 
 /***************
@@ -245,37 +130,6 @@ PAGE STYLES
 
 .content {
   padding-top: 1em;
-}
-
-/***************
-HEADER STYLING
-***************/
-
-.header {
-  background-image: var(--nav-background-image);
-  background-size: cover;
-  background-position: center center;
-  color: white;
-  padding: 0;
-  height: 3em;
-
-  .container {
-    padding: 0;
-    max-width: 100%;
-  }
-
-  h1 {
-    margin: 0;
-    float: left;
-    padding-left: 2rem;
-    font-size: 1em;
-    line-height: 3em;
-
-    a {
-      color: white;
-      text-decoration: none;
-    }
-  }
 }
 
 /***************
@@ -747,65 +601,6 @@ kbd {
   border-bottom-color: var(--inline-code-background-color);
   border-radius: 6px;
   box-shadow: inset 0 -1px 0 var(--inline-code-background-color);
-}
-
-.logo {
-  font-family: var(--monospace-font);
-
-  .shell {
-    color: var(--blue-lt);
-  }
-
-  .dir {
-    color: var(--green);
-  }
-
-  .text {
-    display: inline-flex;
-    line-height: 1.023em;
-    border-right: 0.5rem solid transparent;
-    overflow: hidden;
-    white-space: nowrap;
-    box-shadow: 0.1em 0 0 0 var(--highlight-color);
-
-    --blink-cursor-animation: blink-cursor 1.25s step-end 2s infinite;
-    animation:
-      typing-small 1.75s steps(9, end),
-      var(--blink-cursor-animation);
-    @media only screen and (min-width: 800px) {
-      animation:
-        typing-large 1.75s steps(9, end),
-        var(--blink-cursor-animation);
-    }
-
-    @keyframes typing-small {
-      from {
-        width: 14%;
-      }
-      to {
-        width: 84%;
-      }
-    }
-
-    @keyframes typing-large {
-      from {
-        width: 11%;
-      }
-      to {
-        width: 84%;
-      }
-    }
-
-    @keyframes blink-cursor {
-      from,
-      to {
-        box-shadow: none;
-      }
-      50% {
-        box-shadow: 0.1em 0 0 0 var(--highlight-color);
-      }
-    }
-  }
 }
 
 /* headings with anchors should not be styled as links */

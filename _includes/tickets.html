@@ -1,0 +1,46 @@
+<ul class="tickets noList">
+  {%- assign sorted_talks = include.talks | sort: 'date' | reverse %}
+  {%- for talk in sorted_talks %}
+  {%- assign parts = talk.title | split: ' - ' %}
+  {%- if talk.event %}
+    {%- assign event = talk.event %}
+    {%- assign title = talk.title %}
+  {%- elsif parts.size > 1 %}
+    {%- assign event = parts.last %}
+    {%- assign suffix = ' - ' | append: event %}
+    {%- assign title = talk.title | remove: suffix %}
+  {%- else %}
+    {%- assign event = nil %}
+    {%- assign title = talk.title %}
+  {%- endif %}
+  <li id="{{ talk.title | slugify }}" class="ticket-slot">
+  <div class="ticket">
+    <time class="ticket__stub" datetime="{{ talk.date | date: '%Y-%m-%d' }}">
+      <span>{{ talk.date | date: '%b' | upcase }}</span>
+      <span class="ticket__day">{{ talk.date | date: '%d' }}</span>
+      <span>{{ talk.date | date: '%Y' }}</span>
+    </time>
+    <div class="ticket__main">
+      <p class="ticket__event">{% if talk.event_url %}<a href="{{ talk.event_url }}">{{ event }}</a>{% else %}{{ event }}{% endif %}</p>
+      {%- assign heading = include.heading | default: "h3" %}
+      <{{ heading }} class="ticket__title">{{ title }}</{{ heading }}>
+      <div class="ticket__actions">
+        {%- if talk.video_url %}
+        <a class="ticket__button talk__play" href="{{ talk.video_url | replace: 'embed/', 'watch?v=' | replace: '?start=', '&t=' | replace: '?si=', '&si=' }}" data-embed="{{ talk.video_url }}">▶ Play</a>
+        {%- endif %}
+        {%- if talk.audio_url %}
+        <a class="ticket__button" href="{{ talk.audio_url }}">♪ Listen</a>
+        {%- endif %}
+        {%- if talk.slides_url %}
+        <a class="ticket__button" href="{{ talk.slides_url }}">Slides</a>
+        {%- endif %}
+        <details>
+          <summary class="ticket__about">What's it about?</summary>
+          <p>{{ talk.description }}</p>
+        </details>
+      </div>
+    </div>
+  </div>
+  </li>
+  {%- endfor %}
+</ul>

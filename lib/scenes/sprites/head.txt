@@ -1,0 +1,23 @@
+"           ghhhg",
+"      hhhhhijjikh",
+"    hhkljjjmmilnh",
+"  hhhimjjjjiikknh",
+" hniijjiiiillonhln",
+"ghlijiillllknhhnkh",
+"hnkkkkkhhhhhppnnnh",
+"ghhhhhgppppqCqpnkh",
+"hllnpqqqrrCCCCCpskh",
+"hlknqCCCCCCCCCCqlkh",
+"hnkqkkkCCCCCknkCknh",
+"hnnqppprCCCppppqnnh",
+" AEAAAAAPCPAAAAAQA",
+"AAAADKQDAAADANDAAAA",
+"MGCACKLDMCADEKCADGA",
+"MGDJATPAGCCAGCMJDGA",
+"ACDJGMAGCCCCAATJDGA",
+" AAACCCbKKKbCCCAAA",
+"   ADCCCbbbCCCDM",
+"    AGCCCCCCCDA",
+"     AADDGDDAA"
+
+"g" => "#120d14", "h" => "#191319", "i" => "#764730", "j" => "#8c5534", "k" => "#513227", "l" => "#683d2a", "m" => "#8e5533", "n" => "#4a2c1e", "o" => "#2d1f20", "p" => "#ea9b6e", "q" => "#f8bb8d", "C" => "#fcc598", "r" => "#fbc792", "s" => "#5e4537", "A" => "#18131a", "E" => "#4f3128", "P" => "#f6c797", "Q" => "#281e23", "D" => "#eb9e71", "K" => "#f6f5f6", "N" => "#dbd9e5", "M" => "#100c14", "G" => "#f8ba8d", "L" => "#643c2d", "J" => "#8f553c", "T" => "#facda7", "S" => "#af6d4f", "U" => "#b38a6c", "b" => "#c96a58"

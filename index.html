@@ -1,43 +1,22 @@
 ---
 layout: default
-title: Recent Posts | Rich Codes
+title: Rich Codes
+skill: home
+redirect_from:
+- /about/
 ---
 
-<div class="home" id="home">
-  <h1 class="pageTitle">Recent Posts</h1>
-  <ul class="posts noList">
-    {% for post in paginator.posts %}
-      <li>
-        <article>
-          <span>
-            <span class="date">{{ post.date | date: '%B %d, %Y' }} –</span>
-            {% assign categories = post.categories | sort %}
-            {% for category in categories %}
-              <a class="font-sm" href="/categories/#{{category}}">{{ category }}</a>
-
-              {% if forloop.last == false %}
-                <span class="font-sm">,</span>
-              {% endif %}
-            {% endfor %}
-          </span>
-          <h3>
-            {% include post_link.html post=post class="post-link align-middle" %}
-            {% if post.draft %}
-              {% include draft_tag.html %}
-            {% endif %}
-          </h3>
-          <p>{% if post.description %}{{ post.description }}{% elsif post.redirect_to == nil %}{{ post.excerpt | strip_html }}{% endif %}</p>
-        </article>
-      </li>
-    {% endfor %}
-  </ul>
-  <!-- Pagination links -->
-  <div class="pagination">
-    {% if paginator.previous_page %}
-      <a href="{{ paginator.previous_page_path | prepend: site.baseurl }}" class="previous button--outlined">Newer Posts</a>
-    {% endif %}
-    {% if paginator.next_page %}
-      <a href="{{ paginator.next_page_path | prepend: site.baseurl }}" class="next button--outlined">Older Posts</a>
-    {% endif %}
+<section class="scene-hero">
+  <div class="scene">{% scene home %}</div>
+  <div class="dialog dialog--portrait">
+    <h1 class="dialog__tab">MATHEUS RICHARD</h1>
+    <img class="dialog__portrait" src="{{ '/assets/img/me.webp' | relative_url }}" alt="Photo of Matheus Richard" width="96" height="96">
+    <div>
+      <p>Hey! I&rsquo;m Matheus, a Brazilian software developer, a dad and a husband. I make <a href="{{ '/open-source/' | relative_url }}">open-source software</a>, run <a href="https://rubydf.com/">a meetup</a>, play in <a href="{{ '/music/' | relative_url }}">a band</a>, make <a href="{{ '/games/' | relative_url }}">games</a>, and I even created <a href="{{ '/languages/' | relative_url }}">my own programming language</a>.</p>
+      <p>You can find me online through the links in the footer. Get in touch!</p>
+    </div>
+    <span class="dialog__next" aria-hidden="true">▼</span>
   </div>
-</div>
+</section>
+
+{% include skills.html title="Pick a skill" %}

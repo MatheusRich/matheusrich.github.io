@@ -146,10 +146,10 @@ def unused_pictures
   puts "Checking for unused pictures..."
   system "jekyll build --quiet --drafts"
 
-  html_files = Dir["_site/**/*.html"].map { File.read _1 }
+  built_files = Dir["_site/**/*.{html,css}"].map { File.read _1 }
   unused = Dir["assets/img/**/*"].filter_map do |picture_path|
     next if File.directory?(picture_path)
-    next if html_files.any? { _1.include?(picture_path) }
+    next if built_files.any? { _1.include?(picture_path) }
 
     picture_path
   end

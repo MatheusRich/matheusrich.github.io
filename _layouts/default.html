@@ -6,9 +6,14 @@
 
 {% include head.html %}
 
-<body>
+<body{% if page.skill %} class="world world--{{ page.skill }}"{% endif %}>
 
-   {% include header.html %}
+   {%- unless page.url == "/" %}
+   {%- assign current = page.skill %}
+   {%- assign writing = "post,all,categories" | split: "," %}
+   {%- if writing contains page.layout %}{% assign current = "writing" %}{% endif %}
+   {% include skills.html bar=true current=current %}
+   {%- endunless %}
 
    <div class="content">
       <div class="container">

@@ -1,0 +1,107 @@
+- name: Rails Issues team
+  url: https://rubyonrails.org/community#issues
+  group: team
+  note: I am a member
+  description: I am a member of the team that looks after Rails issues.
+  color: "#cc0000"
+  dark: "#8a0000"
+  band: "#ffffff"
+  x: 124
+  shelf_y: 74
+  h: 13
+
+- name: rails-diff
+  url: https://github.com/MatheusRich/rails-diff
+  group: mine
+  note: Diff your app against Rails
+  description: Compares the files Rails generates with the ones in your repository.
+  color: "#3aa86a"
+  dark: "#26744a"
+  band: "#f2c14e"
+  x: 120
+  shelf_y: 58
+  h: 13
+
+- name: end_of_life
+  url: https://github.com/MatheusRich/end_of_life
+  group: mine
+  note: Finds end-of-life software
+  description: Lists the repositories that use end-of-life software.
+  color: "#5a5a6e"
+  dark: "#3a3a4a"
+  band: "#d8d0c0"
+  x: 135
+  shelf_y: 58
+  h: 12
+
+- name: Benchable
+  url: https://github.com/MatheusRich/benchable
+  group: mine
+  note: Easier Ruby benchmarks
+  description: Makes Ruby benchmarks easier to write.
+  color: "#d63a52"
+  dark: "#8e1a30"
+  band: "#f2c14e"
+  x: 109
+  shelf_y: 58
+  h: 12
+
+- name: code_picture
+  url: https://github.com/MatheusRich/code_picture
+  group: mine
+  note: Code into pixel art
+  description: Turns your code into pixel art.
+  color: "#e86a2a"
+  dark: "#a8481a"
+  band: "#fff1a8"
+  x: 140
+  shelf_y: 74
+  h: 12
+
+- name: EzAttributes
+  url: https://github.com/MatheusRich/EzAttributes
+  group: mine
+  note: One-line Ruby initializers
+  description: Defines Ruby initializers with keyword arguments in one line.
+  color: "#3b86e6"
+  dark: "#2459aa"
+  band: "#fff1a8"
+  x: 112
+  shelf_y: 26
+  h: 10
+
+- name: Data Customs
+  url: https://github.com/thoughtbot/data_customs
+  group: thoughtbot
+  note: Data migrations for Rails
+  description: Helps you run data migrations in your Rails app. <a href="/speaking/#production-data-doesn-t-have-to-be-scary-tropical-on-rails-2026">Watch my talk about it</a>.
+  color: "#5c42b4"
+  dark: "#3e2a86"
+  band: "#f2c14e"
+  x: 125
+  shelf_y: 26
+  h: 10
+
+- name: Test Budget
+  url: https://github.com/thoughtbot/test_budget
+  group: thoughtbot
+  note: A linter for test performance
+  description: A linter for test performance. <a href="https://thoughtbot.com/blog/introducing-test-budget">Read the announcement</a>.
+  color: "#2a9a8e"
+  dark: "#1a6a62"
+  band: "#f2c14e"
+  x: 119
+  shelf_y: 42
+  h: 13
+
+- name: Gold Miner
+  url: https://github.com/thoughtbot/gold_miner
+  group: thoughtbot
+  note: Slack messages into blog posts
+  description: 'Finds interesting messages in a Slack channel and turns them into a blog post, like <a href="https://thoughtbot.com/blog/tags/this-week-in-dev">This Week in #dev</a>.'
+  color: "#e0a83a"
+  dark: "#a8742a"
+  band: "#3a2414"
+  x: 109
+  shelf_y: 42
+  h: 12

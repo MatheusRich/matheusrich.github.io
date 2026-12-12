@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{%- assign skill = site.data.skills | where: "id", page.skill | first -%}
+
+<section class="scene-hero">
+  <div class="scene">{% scene {{ page.skill }} %}</div>
+  <div class="dialog">
+    <h1 class="dialog__tab">{{ skill.name | upcase }}</h1>
+    <p>{{ page.intro }}</p>
+    <span class="dialog__next" aria-hidden="true">▼</span>
+  </div>
+</section>
+
+<div class="skill__content">
+  {{ content }}
+</div>

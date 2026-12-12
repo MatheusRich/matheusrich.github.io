@@ -76,41 +76,14 @@ html[data-theme="light"] {
 }
 
 html[data-theme="dark"] {
-  --primary-color: var(--orange);
-  --primary-color-dk: var(--orange-dk);
-  --primary-color-lt: var(--orange-lt);
-  --inline-code-background-color: var(--code-background-color);
   --info-color: var(--blue-lt);
-  --page-bg-color: black;
-  --highlight-color: var(--primary-color);
-  --inline-code-color: var(--primary-color);
-
-  /* Syntax highlighting */
-  --code-background-color: #282c34;
-  --code-foreground-color: #c1c2c3;
-  --code-keyword-color: #c775df;
-  --code-class-color: #e5c674;
-  --code-number-color: #e5c674;
-  --code-builtin-color: #40b9c4;
-  --code-method-call-color: #5daef2;
-  --code-comments-color: #8c8c8c;
-  --code-string-color: #97c475;
-  --code-symbol-color: #d49c60;
-  --code-name-color: #c1c2c3;
-  --code-parameter-color: #c1c2c3;
   --code-diff-deleted-background-color: #e06c7588;
   --code-diff-deleted-foreground-color: #fff;
   --code-diff-added-background-color: #98c379cc;
   --code-diff-added-foreground-color: #fff;
 
-  --primary-text-color: #eee;
-  --secondary-text-color: #b4b4b4;
-
   --background-color: var(--cool-grey);
   --background-color-dk: var(--cool-grey-dk);
-  --nav-background-color: #14181eee;
-  --nav-background-image: none;
-  --footer-border-color: #333;
 
   --dark-safe: invert(100%);
 

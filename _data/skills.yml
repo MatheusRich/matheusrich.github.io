@@ -1,0 +1,19 @@
+# The skills of Matheus that the home page lets visitors pick.
+- id: writing
+  name: Writing
+  url: /blog/
+- id: speaking
+  name: Speaking
+  url: /speaking/
+- id: open-source
+  name: Open Source
+  url: /open-source/
+- id: languages
+  name: Languages
+  url: /languages/
+- id: games
+  name: Game Dev
+  url: /games/
+- id: music
+  name: Music
+  url: /music/

@@ -1,0 +1,42 @@
+---
+layout: skill
+skill: writing
+title: Writing
+intro: "Since 2019, I've been writing here about Ruby, Rails, and the things I learn building software. Most of my posts are on <a href='https://thoughtbot.com/blog/authors/matheus-richard'>the thoughtbot blog</a>, where they reach more people."
+redirect_from:
+  - /writing/
+  - /articles/
+---
+
+<div class="home" id="home">
+  <ul class="cards noList">
+    {%- for post in paginator.posts %}
+    <li id="{{ post.title | slugify }}" class="card">
+      <time class="card__date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %d, %Y' | upcase }}</time>
+      <h2 class="card__title">
+        {% include post_link.html post=post %}
+        {%- if post.draft %} {% include draft_tag.html %}{% endif %}
+      </h2>
+      <p class="card__excerpt">{% if post.description %}{{ post.description }}{% elsif post.redirect_to == nil %}{{ post.excerpt | strip_html }}{% endif %}</p>
+      {%- assign categories = post.categories | sort %}
+      {%- if categories.size > 0 %}
+      <p class="card__tags">
+        {%- for category in categories %}
+        <a href="/blog/categories/#{{ category }}">#{{ category }}</a>
+        {%- endfor %}
+      </p>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+  <!-- Pagination links -->
+  <div class="pagination">
+    {% if paginator.previous_page %}
+      <a href="{{ paginator.previous_page_path | prepend: site.baseurl }}" class="previous button--outlined">Newer Posts</a>
+    {% endif %}
+    <a href="{{ '/blog/all/' | relative_url }}" class="button--outlined">All posts</a>
+    {% if paginator.next_page %}
+      <a href="{{ paginator.next_page_path | prepend: site.baseurl }}" class="next button--outlined">Older Posts</a>
+    {% endif %}
+  </div>
+</div>

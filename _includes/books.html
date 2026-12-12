@@ -1,0 +1,10 @@
+<ul class="books noList">
+  {%- assign projects = site.data.open_source | where: "group", include.group %}
+  {%- for project in projects %}
+  <li id="{{ project.name | slugify }}" class="book" style="--book: {{ project.color }}; --book-dark: {{ project.dark }}; --book-band: {{ project.band }}">
+    {%- assign heading = include.heading | default: "h3" %}
+    <{{ heading }} class="book__title"><a href="{{ project.url }}">{{ project.name }}</a></{{ heading }}>
+    <p class="book__note">{{ project.description }}</p>
+  </li>
+  {%- endfor %}
+</ul>

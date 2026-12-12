@@ -1,0 +1,34 @@
+- name: Spinelcraft
+  url: https://github.com/MatheusRich/spinelcraft
+  note: A Minecraft clone, written in Ruby
+  description: A Minecraft-like game in Ruby, compiled with Spinel.
+  x: 76
+  cover: <path fill="#5ac85a" d="M77 19h6v3h-6z"/><path fill="#8a5a34" d="M77 22h6v4h-6z"/><path fill="#6a4428" d="M78 23h1v1h-1zM81 24h1v1h-1z"/><path fill="#1d1626" d="M77 27h6v2h-6z"/>
+
+- name: Frenzy Jumpers
+  url: https://matheusrich.itch.io/frenzy-jumpers
+  note: Jumping is fun. Maybe too fun.
+  description: Jumping is fun. Maybe too fun. Play it on itch.io.
+  x: 86
+  cover: <path fill="#6ac8f0" d="M87 19h6v10h-6z"/><path fill="#7ad88a" d="M87 27h6v2h-6z"/><path fill="#8a5a34" d="M89 24h3v1h-3z"/><path fill="#f8bb2e" d="M88 20h2v2h-2z"/><path fill="#e8344a" d="M88 22h2v1h-2z"/>
+
+- name: Rich Engine
+  url: https://github.com/MatheusRich/rich_engine
+  note: A terminal game engine in Ruby
+  description: A terminal game engine in Ruby.
+  x: 96
+  cover: <path fill="#1d1626" d="M97 19h6v10h-6z"/><path fill="#7ad88a" d="M98 21h1v1h-1zM99 22h1v1h-1zM98 23h1v1h-1zM100 24h2v1h-2z"/>
+
+- name: Terminal Games
+  url: https://github.com/MatheusRich/terminal_games
+  note: Simple games for the terminal
+  description: A collection of simple games for the terminal, in Ruby.
+  x: 106
+  cover: <path fill="#1d1626" d="M107 19h6v10h-6z"/><path fill="#6a6a7a" d="M107 19h6v1h-6z"/><path fill="#7ad88a" d="M108 22h3v1h-3zM110 23h1v2h-1zM108 25h3v1h-3z"/><path fill="#e8344a" d="M111 27h1v1h-1z"/>
+
+- name: Rage of the Elders
+  url: https://github.com/rage-of-the-elders/rage-of-the-elders
+  note: A beat 'em up from university
+  description: A side-scrolling beat 'em up in C++. I made it with a group of classmates for a game development class at the University of Brasília.
+  x: 116
+  cover: <path fill="#2a1a3a" d="M117 19h6v10h-6z"/><path fill="#e8344a" d="M117 19h6v2h-6z"/><path fill="#7a5a3a" d="M117 27h6v2h-6z"/><path fill="#f0c090" d="M118 22h1v1h-1zM119 23h1v1h-1z"/><path fill="#4a7ad8" d="M118 23h1v4h-1z"/><path fill="#d8d8d8" d="M121 22h1v1h-1z"/><path fill="#8a5a8a" d="M121 23h1v4h-1z"/>
