@@ -40,9 +40,7 @@ jobs:
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
           cache-version: 0 # Increment this number if you need to re-download cached gems
       - name: Lint with Jekyll
-        run: |
-          bundle install --with development
-          bundle exec bake lint
+        run: bundle exec bake lint
 
       - name: Setup Pages
         id: pages
