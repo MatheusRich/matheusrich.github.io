@@ -1285,3 +1285,14 @@ html:not([data-theme="dark"]) .bandcamp--dark {
   gap: 1.5rem;
   margin-bottom: 1.5rem;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene .greet {
+    animation: scene-greet 9s infinite;
+  }
+}
+
+@keyframes scene-greet {
+  0%, 33.3% { opacity: 1; }
+  33.4%, 100% { opacity: 0; }
+}
